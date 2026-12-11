@@ -35,8 +35,8 @@ namespace OrganizadorDeArquivos.View
             //ConfigurarFormulario();
             //ConstruirInterface();
             //AtualizarEstadoControles();
-            //TooltipConfig();
             EditarComponentes();
+            TooltipConfig();
         }
 
         public void TooltipConfig()
@@ -48,14 +48,14 @@ namespace OrganizadorDeArquivos.View
                 ReshowDelay = 200,
                 ShowAlways = true
             };
-            tooltip.SetToolTip(btnBuscarOrigem1, "Clique para selecionar a pasta de origem dos arquivos.");
-            tooltip.SetToolTip(btnBuscarDestino1, "Clique para selecionar a pasta de destino dos arquivos organizados.");
-            tooltip.SetToolTip(chkPorTipo1, "Organiza os arquivos em subpastas com base no tipo de arquivo (ex: Imagens, Documentos).");
-            tooltip.SetToolTip(chkPorAno1, "Organiza os arquivos em subpastas com base no ano de criação do arquivo.");
-            tooltip.SetToolTip(chkPorExtensao1, "Organiza os arquivos em subpastas com base na extensão do arquivo (ex: .pdf, .docx).");
-            tooltip.SetToolTip(txtExtensao1, "Digite as extensões desejadas separadas por vírgula (ex: .pdf, .docx).");
-            tooltip.SetToolTip(chkRenomear1, "Renomeia os arquivos durante a organização com um nome padrão seguido de um número sequencial.");
-            tooltip.SetToolTip(txtNomePadrao1, "Digite o novo nome padrão para os arquivos renomeados (ex: Documento_).");
+            tooltip.SetToolTip(btnBuscarOrigem, "Clique para selecionar a pasta de origem dos arquivos.");
+            tooltip.SetToolTip(btnBuscaDestino, "Clique para selecionar a pasta de destino dos arquivos organizados.");
+            tooltip.SetToolTip(chkPorTipo, "Organiza os arquivos em subpastas com base no tipo de arquivo (ex: Imagens, Documentos).");
+            tooltip.SetToolTip(chkPorAno, "Organiza os arquivos em subpastas com base no ano de criação do arquivo.");
+            tooltip.SetToolTip(chkPorExtensao, "Organiza os arquivos em subpastas com base na extensão do arquivo (ex: .pdf, .docx).");
+            tooltip.SetToolTip(txtExtensao, "Digite as extensões desejadas separadas por vírgula (ex: .pdf, .docx).");
+            tooltip.SetToolTip(chkRenomear, "Renomeia os arquivos durante a organização com um nome padrão seguido de um número sequencial.");
+            tooltip.SetToolTip(txtNomePadrao, "Digite o novo nome padrão para os arquivos renomeados (ex: Documento_).");
         }
 
         private void ConfigurarFormulario()
@@ -194,20 +194,20 @@ namespace OrganizadorDeArquivos.View
 
         private void AtualizarEstadoControles()
         {
-            bool extensaoAtiva = chkPorExtensao1.Checked;
-            txtExtensao1.Enabled = extensaoAtiva;
-            txtExtensao1.BackColor = extensaoAtiva ? Global.CorInputAtivo : Global.CorInputInativo;
+            bool extensaoAtiva = chkPorExtensao.Checked;
+            txtExtensao.Enabled = extensaoAtiva;
+            txtExtensao.BackColor = extensaoAtiva ? Global.CorInputAtivo : Global.CorInputInativo;
             if (!extensaoAtiva)
             {
-                txtExtensao1.Clear();
+                txtExtensao.Clear();
             }
 
-            bool renomearAtivo = chkRenomear1.Checked;
-            txtNomePadrao1.Enabled = renomearAtivo;
-            txtNomePadrao1.BackColor = renomearAtivo ? Global.CorInputAtivo : Global.CorInputInativo;
+            bool renomearAtivo = chkRenomear.Checked;
+            txtNomePadrao.Enabled = renomearAtivo;
+            txtNomePadrao.BackColor = renomearAtivo ? Global.CorInputAtivo : Global.CorInputInativo;
             if (!renomearAtivo)
             {
-                txtNomePadrao1.Clear();
+                txtNomePadrao.Clear();
             }
         }
 
@@ -247,7 +247,7 @@ namespace OrganizadorDeArquivos.View
 
         private void BtnConfiguracoes_Click(object sender, EventArgs e)
         {
-            //using (var telaConfig = new frmSettings())
+            //using (var telaConfig = new frmConfig())
             //{
             //    if (telaConfig.ShowDialog(this) == DialogResult.OK)
             //    {
@@ -255,6 +255,15 @@ namespace OrganizadorDeArquivos.View
             //        // var acao = telaConfig.AcaoArquivoExistente;
             //    }
             //}
+
+            using (var telaConfig = new frmSettings())
+            {
+                if (telaConfig.ShowDialog(this) == DialogResult.OK)
+                {
+                    // Aqui você pode ler as propriedades salvas, ex.:
+                    // var acao = telaConfig.AcaoArquivoExistente;
+                }
+            }
         }
 
         private void EditarComponentes()
